@@ -16,6 +16,7 @@ export const routes: Routes = [
     {
         path: '',
         pathMatch: 'full',
+        title: 'Home',
 
         loadComponent: () =>
             import(
@@ -28,6 +29,7 @@ export const routes: Routes = [
 
     {
         path: 'login',
+        title: 'Sign in',
 
         loadComponent: () =>
             import(
@@ -40,6 +42,7 @@ export const routes: Routes = [
 
     {
         path: 'request-access',
+        title: 'Request access to the portal',
 
         loadComponent: () =>
             import(
@@ -52,6 +55,7 @@ export const routes: Routes = [
 
     {
         path: 'activate',
+        title: 'Activate your account',
 
         loadComponent: () =>
             import(
@@ -64,6 +68,7 @@ export const routes: Routes = [
 
     {
         path: 'forgot-password',
+        title: 'Reset your password',
 
         loadComponent: () =>
             import(
@@ -75,6 +80,7 @@ export const routes: Routes = [
     },
     {
         path: 'forgot-password/confirmation',
+        title: 'Check your email',
 
         loadComponent: () =>
             import(
@@ -86,6 +92,7 @@ export const routes: Routes = [
     },
     {
         path: 'admin/users',
+        title: 'Users and project access',
 
         canActivate: [
             authGuard,
@@ -102,6 +109,7 @@ export const routes: Routes = [
     },
     {
         path: 'admin/users/:userId/access',
+        title: 'Manage access',
 
         canActivate: [
             authGuard,
@@ -118,6 +126,7 @@ export const routes: Routes = [
     },
     {
         path: 'reset-password',
+        title: 'Create a new password',
 
         loadComponent: () =>
             import(
@@ -134,6 +143,7 @@ export const routes: Routes = [
 
     {
         path: 'dashboard',
+        title: 'Dashboard',
 
         canActivate: [
             authGuard
@@ -154,6 +164,7 @@ export const routes: Routes = [
 
     {
         path: 'admin',
+        title: 'ICC administration',
 
         canActivate: [
             authGuard,
@@ -171,6 +182,7 @@ export const routes: Routes = [
 
     {
         path: 'admin/access-requests',
+        title: 'Portal access requests',
 
         canActivate: [
             authGuard,
@@ -188,6 +200,7 @@ export const routes: Routes = [
 
     {
         path: 'admin/access-requests/:requestId',
+        title: 'Review access request',
 
         canActivate: [
             authGuard,
@@ -205,6 +218,7 @@ export const routes: Routes = [
 
     {
         path: 'admin/users/create',
+        title: 'Create portal user',
 
         canActivate: [
             authGuard,
@@ -226,6 +240,7 @@ export const routes: Routes = [
 
     {
         path: 'forbidden',
+        title: 'You do not have permission to view this page',
 
         loadComponent: () =>
             import(

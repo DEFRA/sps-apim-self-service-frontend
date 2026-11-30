@@ -1,0 +1,37 @@
+.dashboard__header {
+  margin-bottom: 30px;
+}
+
+.dashboard__header .govuk-caption-xl {
+  margin-bottom: 5px;
+}
+
+.dashboard__header .govuk-heading-xl {
+  margin-bottom: 20px;
+}
+
+.dashboard__quick-links {
+  border-top: 2px solid #1d70b8;
+  padding-top: 15px;
+}
+
+.dashboard__projects {
+  margin-top: 40px;
+}
+
+.dashboard .govuk-button--start:disabled {
+  background-color: #b1b4b6;
+  box-shadow: 0 2px 0 #929496;
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+@media (max-width: 40.0525em) {
+  .dashboard__header {
+    margin-bottom: 25px;
+  }
+
+  .dashboard__quick-links {
+    margin-top: 20px;
+  }
+}

@@ -9,7 +9,7 @@
   </header>
 
   <section aria-labelledby="journeys-heading">
-    <h2 class="govuk-heading-l" id="journeys-heading">Choose what you need to do</h2>
+    <h2 class="govuk-heading-l" id="journeys-heading">What would you like to do?</h2>
     <div class="govuk-grid-row landing-page__journeys">
       <div class="govuk-grid-column-one-half">
         <section class="landing-card" aria-labelledby="onboard-heading">
@@ -25,9 +25,7 @@
             <li>save a draft and return later</li>
             <li>track onboarding progress</li>
           </ul>
-          <a
-            class="govuk-button"
-            [routerLink]="auth.session() ? '/dashboard' : '/login'">
+          <a class="govuk-button" [routerLink]="auth.session() ? '/dashboard' : '/login'">
             Start API onboarding
           </a>
         </section>
@@ -49,23 +47,42 @@
             <li>mark deployments as completed or failed</li>
           </ul>
           @if (auth.isAdministrator()) {
-            <a class="govuk-button govuk-button--secondary" routerLink="/admin">
-              Manage
-            </a>
+          <a class="govuk-button govuk-button--secondary" routerLink="/admin">
+            Manage
+          </a>
           } @else if (auth.session()) {
-            <p class="govuk-body landing-card__notice">
-              ICC admin access is available to administrators only.
-            </p>
+          <p class="govuk-body landing-card__notice">
+            ICC admin access is available to administrators only.
+          </p>
           } @else {
-            <a class="govuk-button govuk-button--secondary" routerLink="/login">
-              Sign in to the ICC admin area
-            </a>
+          <a class="govuk-button govuk-button--secondary" routerLink="/login">
+            Sign in to the ICC admin area
+          </a>
           }
         </section>
       </div>
     </div>
   </section>
+  <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
 
+  <section aria-labelledby="before-you-start-heading">
+
+    <h2 class="govuk-heading-l" id="before-you-start-heading">
+      Before you start
+    </h2>
+
+    <p class="govuk-body">
+      To onboard an API you should have:
+    </p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>An OpenAPI specification</li>
+      <li>API owner and support contact details</li>
+      <li>Business justification for onboarding</li>
+      <li>Target deployment environments</li>
+    </ul>
+
+  </section>
   <section class="landing-access" aria-labelledby="request-access-heading">
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
@@ -82,9 +99,7 @@
           <li>why you need access to the portal</li>
           <li>whether you need to onboard a new API or manage an existing API</li>
         </ul>
-        <a
-          class="govuk-button govuk-button--secondary"
-          routerLink="/request-access">
+        <a class="govuk-button govuk-button--secondary" routerLink="/request-access">
           Request access to the portal
         </a>
         <p class="govuk-body">

@@ -8,12 +8,17 @@ import {
 } from '@angular/common/http';
 
 import {
-  provideRouter
+  provideRouter,
+  TitleStrategy
 } from '@angular/router';
 
 import {
   routes
 } from './app.routes';
+
+import {
+  AppTitleStrategy
+} from './app-title.strategy';
 
 import {
   credentialsInterceptor
@@ -35,6 +40,11 @@ export const appConfig:
     provideRouter(
       routes
     ),
+
+    {
+      provide: TitleStrategy,
+      useClass: AppTitleStrategy
+    },
 
     provideHttpClient(
 

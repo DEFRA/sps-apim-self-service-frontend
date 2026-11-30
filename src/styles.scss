@@ -197,3 +197,35 @@ body {
     white-space: normal;
   }
 }
+
+.show-password-button {
+  margin-left: -2px;
+
+  padding: 5px 15px;
+
+  border: solid 2px #0b0c0c;
+  background: #fff;
+  color: #1d70b8;
+
+  font-family: "GDS Transport", arial, sans-serif;
+  font-size: 19px;
+  line-height: 1.31579;
+  font-weight: 400;
+
+  text-decoration: underline;
+  white-space: nowrap;
+
+  cursor: pointer;
+}
+
+.show-password-button:hover {
+  background-color: #f3f2f1;
+}
+
+.landing-card {
+  height: 100%;
+  padding: 30px;
+  border: 1px solid #b1b4b6;
+  border-top: 4px solid #1d70b8;
+  background: #fff;
+}

@@ -149,11 +149,16 @@
         </p>
         }
 
-        <input class="govuk-input govuk-input--width-20" [class.govuk-input--error]="
-            form.controls.password.invalid &&
-            form.controls.password.touched
-          " id="password" name="password" type="password" autocomplete="current-password" formControlName="password">
+        <div class="govuk-password-wrapper">
+          <input class="govuk-input govuk-input--width-20" [type]="showPassword ? 'text' : 'password'"
+            formControlName="password" id="password" name="password" autocomplete="current-password">
+
+          <button type="button" class="show-password-button" (click)="togglePassword()" aria-label="Show password">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+        </div>
       </div>
+      
 
       <!-- Submit -->
       <button type="submit" class="govuk-button" data-module="govuk-button" [disabled]="submitting">

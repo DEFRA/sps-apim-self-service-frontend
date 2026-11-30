@@ -34,6 +34,12 @@ readonly passwordReset =
     password: ['', Validators.required]
   });
 
+  showPassword = false;
+
+  togglePassword(): void {
+    this.showPassword = !this.showPassword;
+  }
+
   submit() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
