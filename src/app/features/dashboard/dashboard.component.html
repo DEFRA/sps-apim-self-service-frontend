@@ -1,103 +1,114 @@
 <div class="dashboard">
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
-      <header class="dashboard__header">
-        <p class="govuk-caption-xl">API onboarding</p>
-        <h1 class="govuk-heading-xl">API Management Self-Service Portal</h1>
-        <p class="govuk-body-l">
-          Use this service to onboard and manage APIs within Azure API Management.
-        </p>
-      </header>
+  @if (auth.session(); as session) {
+    <div class="govuk-grid-row dashboard__top">
+      <div class="govuk-grid-column-two-thirds">
+        <header class="dashboard__header">
+          <p class="govuk-caption-xl">API Management Self-Service Portal</p>
+          <h1 class="govuk-heading-xl">Your dashboard</h1>
+          <p class="govuk-body-l">Welcome, {{ session.displayName }}.</p>
+        </header>
+      </div>
+      <div class="govuk-grid-column-one-third">
+        <aside class="dashboard__quick-links" aria-labelledby="quick-links-heading">
+          <h2 class="govuk-heading-m" id="quick-links-heading">Quick links</h2>
+          <ul class="govuk-list">
+            <li><a class="govuk-link" href="#projects-heading">Your projects</a></li>
+            <li><a class="govuk-link" href="#onboarding-heading">Start an API onboarding request</a></li>
+            <li><a class="govuk-link" href="#requests-heading">Your API onboarding requests</a></li>
+            <li><a class="govuk-link" href="mailto:giointegrationcapabilitycentre@defra.gov.uk">Contact Platform Engineering</a></li>
+            @if (auth.isAdministrator()) {
+              <li><a class="govuk-link" routerLink="/admin">Administration</a></li>
+            }
+          </ul>
+        </aside>
+      </div>
+    </div>
 
-      <p class="govuk-body">You can:</p>
-      <ul class="govuk-list govuk-list--bullet">
-        <li>submit a new API onboarding request</li>
-        <li>upload and validate an OpenAPI specification</li>
-        <li>provide API, environment and security information</li>
-        <li>save a request and return to it later</li>
-        <li>track validation, approval and deployment progress</li>
-      </ul>
-
-      <p class="govuk-body" id="onboarding-unavailable">
-        API onboarding requests are not available in the portal yet.
-      </p>
-      <button
-        class="govuk-button govuk-button--start"
-        type="button"
-        disabled
-        aria-describedby="onboarding-unavailable">
-        Start a new API onboarding request
-      </button>
-
-      <section aria-labelledby="before-you-start-heading">
-        <h2 class="govuk-heading-l" id="before-you-start-heading">Before you start</h2>
-        <p class="govuk-body">You will need:</p>
-        <ul class="govuk-list govuk-list--bullet">
-          <li>an approved API name and display name</li>
-          <li>the API version</li>
-          <li>the base backend URL</li>
-          <li>backend scope and frontend client ID key names</li>
-          <li>rate-limit requirements</li>
-          <li>backend URLs for each required environment</li>
-          <li>a valid OpenAPI specification in JSON, YAML or YML format</li>
-        </ul>
-        <p class="govuk-body">You can save your progress and return to your request later.</p>
-      </section>
-
-      <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
-
-      <section aria-labelledby="requests-heading">
-        <h2 class="govuk-heading-l" id="requests-heading">Your API onboarding requests</h2>
-        <p class="govuk-body">View, continue or track your existing requests.</p>
-        <div class="govuk-inset-text">
-          Request tracking is not available in the portal yet.
-        </div>
-      </section>
-
-      @if (auth.session(); as session) {
-        <section class="dashboard__projects" aria-labelledby="projects-heading">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <section class="dashboard__section" aria-labelledby="projects-heading">
           <h2 class="govuk-heading-l" id="projects-heading">Your projects</h2>
+          <p class="govuk-body">
+            These are the projects currently assigned to your account.
+          </p>
           @if (session.projects.length) {
-            <ul class="govuk-list govuk-list--spaced">
+            <ul class="govuk-list govuk-list--spaced dashboard__project-list">
               @for (project of session.projects; track project.id) {
                 <li>{{ project.name }}</li>
               }
             </ul>
           } @else {
-            <div class="govuk-inset-text">No projects are currently assigned to your account.</div>
+            <div class="govuk-inset-text">
+              No projects are currently assigned to your account. Contact Platform
+              Engineering if you think you should have access to a project.
+            </div>
           }
         </section>
-      }
 
-      <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+        <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-      <section aria-labelledby="help-heading">
-        <h2 class="govuk-heading-l" id="help-heading">Get help with API onboarding</h2>
-        <p class="govuk-body">
-          If you need support, contact the Platform Engineering team and include your
-          request reference, if available.
-        </p>
-        <p class="govuk-body">
+        <section class="dashboard__section" aria-labelledby="onboarding-heading">
+          <div class="dashboard__section-heading">
+            <h2 class="govuk-heading-l" id="onboarding-heading">Onboard an API</h2>
+            <strong class="govuk-tag govuk-tag--blue">Coming soon</strong>
+          </div>
+          <p class="govuk-body">
+            Start an API onboarding request, provide the required technical details and
+            track it through validation, approval and deployment.
+          </p>
+          <button
+            class="govuk-button govuk-button--start"
+            type="button"
+            disabled
+            aria-describedby="onboarding-status">
+            Start a new API onboarding request
+          </button>
+          <p class="govuk-hint" id="onboarding-status">
+            This feature is in development and is not available yet.
+          </p>
+        </section>
+
+        <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+        <section class="dashboard__section" aria-labelledby="requests-heading">
+          <div class="dashboard__section-heading">
+            <h2 class="govuk-heading-l" id="requests-heading">Your API onboarding requests</h2>
+            <strong class="govuk-tag govuk-tag--blue">Coming soon</strong>
+          </div>
+          <p class="govuk-body">
+            When request tracking is available, you will be able to return to drafts and
+            check the progress of submitted requests here.
+          </p>
+        </section>
+
+        @if (auth.isAdministrator()) {
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section class="dashboard__section" aria-labelledby="admin-heading">
+            <h2 class="govuk-heading-l" id="admin-heading">Administration</h2>
+            <p class="govuk-body">
+              Manage portal users, access requests and project permissions.
+            </p>
+            <a class="govuk-button govuk-button--secondary" routerLink="/admin">
+              Manage portal administration
+            </a>
+          </section>
+        }
+
+        <section class="dashboard__help" aria-labelledby="help-heading">
+          <h2 class="govuk-heading-m" id="help-heading">Get help</h2>
+          <p class="govuk-body">
+            Contact Platform Engineering if you need help with your account or project access.
+          </p>
           <a class="govuk-link" href="mailto:giointegrationcapabilitycentre@defra.gov.uk">
             Contact Platform Engineering
           </a>
-        </p>
-      </section>
+        </section>
+      </div>
     </div>
-
-    <div class="govuk-grid-column-one-third">
-      <aside class="dashboard__quick-links" aria-labelledby="quick-links-heading">
-        <h2 class="govuk-heading-m" id="quick-links-heading">Quick links</h2>
-        <ul class="govuk-list">
-          <li><a class="govuk-link" href="#requests-heading">View your API onboarding requests</a></li>
-          <li><a class="govuk-link" href="#before-you-start-heading">API onboarding requirements</a></li>
-          <li><a class="govuk-link" href="#projects-heading">Your projects</a></li>
-          <li><a class="govuk-link" href="mailto:giointegrationcapabilitycentre@defra.gov.uk">Contact Platform Engineering</a></li>
-          @if (auth.isAdministrator()) {
-            <li><a class="govuk-link" routerLink="/admin">Administration</a></li>
-          }
-        </ul>
-      </aside>
-    </div>
-  </div>
+  } @else {
+    <h1 class="govuk-heading-xl">Your dashboard</h1>
+    <p class="govuk-body">Your account information is not available. Please sign in again.</p>
+    <a class="govuk-button" routerLink="/login">Sign in</a>
+  }
 </div>

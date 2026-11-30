@@ -38,18 +38,21 @@ describe('DashboardComponent', () => {
     fixture.detectChanges();
   });
 
-  it('shows the onboarding overview and clearly marks unavailable actions', () => {
+  it('shows a user-focused dashboard and clearly marks upcoming features', () => {
     const text = fixture.nativeElement.textContent;
 
-    expect(text).toContain('API Management Self-Service Portal');
-    expect(text).toContain('Before you start');
+    expect(text).toContain('Welcome, Portal User.');
+    expect(text).toContain('Your dashboard');
+    expect(text).toContain('These are the projects currently assigned to your account.');
+    expect(text).toContain('Onboard an API');
     expect(text).toContain('Your API onboarding requests');
-    expect(text).toContain('Request tracking is not available in the portal yet.');
+    expect(text).toContain('Coming soon');
+    expect(text).toContain('When request tracking is available');
 
     const startButton: HTMLButtonElement =
       fixture.nativeElement.querySelector('.govuk-button--start');
     expect(startButton.disabled).toBe(true);
-    expect(startButton.getAttribute('aria-describedby')).toBe('onboarding-unavailable');
+    expect(startButton.getAttribute('aria-describedby')).toBe('onboarding-status');
   });
 
   it('shows assigned projects and an empty state when there are none', () => {
@@ -76,6 +79,17 @@ describe('DashboardComponent', () => {
 
     expect(
       fixture.nativeElement.querySelector('a[routerlink="/admin"]')
+    ).not.toBeNull();
+  });
+
+  it('provides a sign-in link if the session is unavailable', () => {
+    currentSession = null;
+    fixture = TestBed.createComponent(DashboardComponent);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Please sign in again.');
+    expect(
+      fixture.nativeElement.querySelector('a[routerlink="/login"]')
     ).not.toBeNull();
   });
 });

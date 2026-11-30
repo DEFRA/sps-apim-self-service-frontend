@@ -55,6 +55,22 @@ describe('AppComponent', () => {
     fixture.detectChanges();
 
     expect(
+      fixture.nativeElement.querySelector('.govuk-header__homepage-link')
+        ?.getAttribute('href')
+    ).toBe('/');
+
+    expect(
+      fixture.nativeElement.querySelector('.govuk-footer__link[href="mailto:giointegrationcapabilitycentre@defra.gov.uk"]')
+    ).not.toBeNull();
+    expect(fixture.nativeElement.textContent).toContain(
+      'Accessibility statement (coming soon)'
+    );
+
+    expect(
+      fixture.nativeElement.querySelector('a[href="#"]')
+    ).toBeNull();
+
+    expect(
       fixture.nativeElement.querySelector('.govuk-service-navigation')
     ).not.toBeNull();
 
