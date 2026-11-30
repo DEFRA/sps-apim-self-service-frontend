@@ -13,7 +13,7 @@
           <h2 class="govuk-heading-m" id="quick-links-heading">Quick links</h2>
           <ul class="govuk-list">
             <li><a class="govuk-link" href="#projects-heading">Your projects</a></li>
-            <li><a class="govuk-link" href="#onboarding-heading">Start an API onboarding request</a></li>
+            <li><a class="govuk-link" href="#onboarding-heading">API onboarding (coming soon)</a></li>
             <li><a class="govuk-link" href="#requests-heading">Your API onboarding requests</a></li>
             <li><a class="govuk-link" href="mailto:giointegrationcapabilitycentre@defra.gov.uk">Contact Platform Engineering</a></li>
             @if (auth.isAdministrator()) {
@@ -29,14 +29,27 @@
         <section class="dashboard__section" aria-labelledby="projects-heading">
           <h2 class="govuk-heading-l" id="projects-heading">Your projects</h2>
           <p class="govuk-body">
-            These are the projects currently assigned to your account.
+            You have access to {{ session.projects.length }}
+            {{ session.projects.length === 1 ? 'project' : 'projects' }}.
           </p>
           @if (session.projects.length) {
-            <ul class="govuk-list govuk-list--spaced dashboard__project-list">
-              @for (project of session.projects; track project.id) {
-                <li>{{ project.name }}</li>
-              }
-            </ul>
+            <table class="govuk-table dashboard__projects-table">
+              <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">
+                Projects assigned to your account
+              </caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th class="govuk-table__header" scope="col">Project name</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                @for (project of session.projects; track project.id) {
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">{{ project.name }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
           } @else {
             <div class="govuk-inset-text">
               No projects are currently assigned to your account. Contact Platform
@@ -56,15 +69,8 @@
             Start an API onboarding request, provide the required technical details and
             track it through validation, approval and deployment.
           </p>
-          <button
-            class="govuk-button govuk-button--start"
-            type="button"
-            disabled
-            aria-describedby="onboarding-status">
-            Start a new API onboarding request
-          </button>
-          <p class="govuk-hint" id="onboarding-status">
-            This feature is in development and is not available yet.
+          <p class="govuk-body" id="onboarding-status">
+            <strong>This feature is in development and is not available yet.</strong>
           </p>
         </section>
 

@@ -43,16 +43,15 @@ describe('DashboardComponent', () => {
 
     expect(text).toContain('Welcome, Portal User.');
     expect(text).toContain('Your dashboard');
-    expect(text).toContain('These are the projects currently assigned to your account.');
+    expect(text).toContain('You have access to 0 projects.');
     expect(text).toContain('Onboard an API');
     expect(text).toContain('Your API onboarding requests');
     expect(text).toContain('Coming soon');
     expect(text).toContain('When request tracking is available');
-
-    const startButton: HTMLButtonElement =
-      fixture.nativeElement.querySelector('.govuk-button--start');
-    expect(startButton.disabled).toBe(true);
-    expect(startButton.getAttribute('aria-describedby')).toBe('onboarding-status');
+    expect(text).toContain('This feature is in development and is not available yet.');
+    expect(
+      fixture.nativeElement.querySelector('.govuk-button--start')
+    ).toBeNull();
   });
 
   it('shows assigned projects and an empty state when there are none', () => {
@@ -66,6 +65,15 @@ describe('DashboardComponent', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('Example API');
+    expect(fixture.nativeElement.textContent).toContain('You have access to 1 project.');
+    expect(
+      fixture.nativeElement.querySelector(
+        'table.govuk-table caption'
+      )?.textContent
+    ).toContain('Projects assigned to your account');
+    expect(
+      fixture.nativeElement.querySelectorAll('table.govuk-table tbody tr')
+    ).toHaveLength(1);
   });
 
   it('shows the administration quick link only to administrators', () => {
