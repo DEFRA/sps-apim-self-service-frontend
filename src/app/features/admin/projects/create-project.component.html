@@ -1,0 +1,56 @@
+<p class="govuk-back-link-wrapper">
+  <a class="govuk-back-link" routerLink="/admin/projects">Back to projects</a>
+</p>
+
+<p class="govuk-caption-l">ICC administration</p>
+<h1 class="govuk-heading-xl">Create a project</h1>
+<p class="govuk-body-l">
+  Create an active project that can be assigned to portal users and API onboarding requests.
+</p>
+
+@if (successMessage) {
+  <div
+    class="govuk-notification-banner govuk-notification-banner--success"
+    role="status"
+    aria-labelledby="success-banner-title">
+    <div class="govuk-notification-banner__header">
+      <h2 class="govuk-notification-banner__title" id="success-banner-title">
+        Success
+      </h2>
+    </div>
+    <div class="govuk-notification-banner__content">
+      <p class="govuk-notification-banner__heading">{{ successMessage }}</p>
+    </div>
+  </div>
+}
+
+@if (errorMessage) {
+  <div class="govuk-error-summary" role="alert">
+    <h2 class="govuk-error-summary__title">There is a problem</h2>
+    <div class="govuk-error-summary__body">
+      <p class="govuk-body">{{ errorMessage }}</p>
+    </div>
+  </div>
+}
+
+<form (ngSubmit)="createProject()">
+  <div class="govuk-form-group" [class.govuk-form-group--error]="errorMessage">
+    <label class="govuk-label" for="project-name">Project name</label>
+    <div class="govuk-hint" id="project-name-hint">
+      Enter a name of up to 200 characters. Project names must be unique.
+    </div>
+    <input
+      class="govuk-input"
+      id="project-name"
+      name="projectName"
+      type="text"
+      maxlength="200"
+      autocomplete="off"
+      aria-describedby="project-name-hint"
+      [(ngModel)]="projectName">
+  </div>
+
+  <button class="govuk-button" type="submit" [disabled]="saving">
+    {{ saving ? 'Creating project' : 'Create project' }}
+  </button>
+</form>

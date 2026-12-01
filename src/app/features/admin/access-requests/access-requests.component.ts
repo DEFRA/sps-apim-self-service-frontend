@@ -1,4 +1,5 @@
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -105,10 +106,9 @@ export class AccessRequestsComponent implements OnInit {
         this.cdr.detectChanges();
         this.sendDecisionEmail();
       },
-      error: () => {
+      error: error => {
         this.savingDecision = false;
-        this.errorMessage =
-          'We could not record this decision. The request may already have been decided. Reload the page and check its status.';
+        this.errorMessage = this.getDecisionError(error);
         this.cdr.detectChanges();
       }
     });
@@ -155,6 +155,25 @@ export class AccessRequestsComponent implements OnInit {
       default:
         return status;
     }
+  }
+
+  private getDecisionError(error: unknown): string {
+    if (error instanceof HttpErrorResponse) {
+      const detail = error.error?.detail;
+      if (typeof detail === 'string' && detail.trim()) {
+        return detail;
+      }
+
+      if (error.status === 409) {
+        return 'This access request has already been updated. Reload the page and check its status.';
+      }
+
+      if (error.status === 404) {
+        return 'This access request could not be found. Reload the access request list.';
+      }
+    }
+
+    return 'We could not record this decision. Reload the page and try again.';
   }
 
   private loadProjects(): void {

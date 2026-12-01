@@ -43,7 +43,16 @@ export interface AccessRequestDecision {
 export interface AdminDashboardSummary {
   portalUserCount: number;
   accessRequestsAwaitingReviewCount: number;
-  activeOnboardingRequestsCount: number | null;
+  activeOnboardingRequestsCount: number;
+}
+
+export interface AdminOnboardingRequestSummary {
+  id: string;
+  apiDisplayName: string;
+  apiVersion: string;
+  status: string;
+  createdAtUtc: string;
+  updatedAtUtc: string;
 }
 
 export interface RequestPasswordResetResponse {
@@ -98,6 +107,10 @@ export interface ProjectOption {
   id: string;
   name: string;
   isActive: boolean;
+}
+
+export interface CreateProjectRequest {
+  name: string;
 }
 
 export interface AccountAccessHistory {

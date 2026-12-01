@@ -137,8 +137,13 @@ describe('AccountService', () => {
     summary.flush({
       portalUserCount: 1,
       accessRequestsAwaitingReviewCount: 0,
-      activeOnboardingRequestsCount: null
+      activeOnboardingRequestsCount: 2
     });
+
+    service.getAdminOnboardingRequests().subscribe();
+    const onboardingRequests = http.expectOne('/api/admin/onboarding-requests');
+    expect(onboardingRequests.request.method).toBe('GET');
+    onboardingRequests.flush([]);
   });
 
   it('records an access decision and sends its notification email with CSRF protection', () => {
@@ -213,6 +218,39 @@ describe('AccountService', () => {
     const accessRequest = http.expectOne('/api/admin/users/user-1/access');
     expect(accessRequest.request.method).toBe('GET');
     accessRequest.flush({});
+  });
+
+  it('loads all projects for admin project management', () => {
+    const projects = [
+      { id: 'project-1', name: 'Water API', isActive: true },
+      { id: 'project-2', name: 'Legacy API', isActive: false }
+    ];
+    let response: unknown;
+
+    service.getAdminProjects().subscribe(value => response = value);
+    const request = http.expectOne('/api/admin/projects');
+
+    expect(request.request.method).toBe('GET');
+    request.flush(projects);
+    expect(response).toEqual(projects);
+  });
+
+  it('loads active project choices from the user-admin endpoint', () => {
+    service.getProjects().subscribe();
+    const request = http.expectOne('/api/admin/users/projects');
+    expect(request.request.method).toBe('GET');
+    request.flush([]);
+  });
+
+  it('creates a project after refreshing CSRF', () => {
+    const body = { name: 'Water API' };
+
+    expectCsrfPost(
+      service.createProject(body),
+      '/api/admin/users/projects',
+      body,
+      { id: 'project-1', name: body.name, isActive: true }
+    );
   });
 
   it('updates user access after refreshing CSRF', () => {

@@ -34,7 +34,9 @@ import {
   ProjectOption,
   AccessRequestSummary,
   AccessRequestDecision,
-  AdminDashboardSummary
+  AdminDashboardSummary,
+  AdminOnboardingRequestSummary,
+  CreateProjectRequest
 } from './account.models';
 
 @Injectable({
@@ -144,6 +146,12 @@ export class AccountService {
     );
   }
 
+  getAdminOnboardingRequests() {
+    return this.http.get<AdminOnboardingRequestSummary[]>(
+      '/api/admin/onboarding-requests'
+    );
+  }
+
   getUsers() {
 
   return this.http.get<UserSummary[]>(
@@ -155,6 +163,23 @@ export class AccountService {
 getProjects() {
   return this.http.get<ProjectOption[]>(
     '/api/admin/users/projects'
+  );
+}
+
+getAdminProjects() {
+  return this.http.get<ProjectOption[]>(
+    '/api/admin/projects'
+  );
+}
+
+createProject(request: CreateProjectRequest) {
+  return this.csrf.refresh().pipe(
+    switchMap(() =>
+      this.http.post<ProjectOption>(
+        '/api/admin/users/projects',
+        request
+      )
+    )
   );
 }
 

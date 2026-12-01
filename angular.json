@@ -51,7 +51,8 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "buildTarget": "sps-apim-self-serve:build"
+            "buildTarget": "sps-apim-self-serve:build",
+            "runnerConfig": "vitest.config.mts"
           }
         }
       }

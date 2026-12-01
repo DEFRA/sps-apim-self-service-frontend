@@ -45,7 +45,10 @@ describe('CreateUserComponent', () => {
   });
 
   it('shows required-field errors and does not submit an invalid form', () => {
-    component.submit();
+    fixture.nativeElement.querySelector('form').dispatchEvent(new Event('submit', {
+      bubbles: true,
+      cancelable: true
+    }));
     fixture.detectChanges();
 
     expect(component.form.invalid).toBe(true);
@@ -72,7 +75,10 @@ describe('CreateUserComponent', () => {
       approvalReference: 'REQ-42'
     });
 
-    component.submit();
+    fixture.nativeElement.querySelector('form').dispatchEvent(new Event('submit', {
+      bubbles: true,
+      cancelable: true
+    }));
 
     expect(component.form.controls.email.invalid).toBe(true);
     expect(account.createUser).not.toHaveBeenCalled();
@@ -121,7 +127,10 @@ describe('CreateUserComponent', () => {
       reason: 'Approved access',
       approvalReference: 'REQ-42'
     });
-    component.submit();
+    fixture.nativeElement.querySelector('form').dispatchEvent(new Event('submit', {
+      bubbles: true,
+      cancelable: true
+    }));
     await fixture.whenStable();
     fixture.detectChanges();
 
@@ -145,6 +154,13 @@ describe('CreateUserComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('manage users page');
     expect(fixture.nativeElement.querySelector('form')).toBeNull();
     expect(fixture.nativeElement.textContent).toContain('Create another user');
+
+    const createAnotherButton = Array.from(
+      fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>
+    ).find(button => button.textContent?.includes('Create another user'));
+    createAnotherButton?.click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('form')).not.toBeNull();
   });
 
   it('shows an error and allows retry when user creation fails', async () => {
@@ -164,7 +180,10 @@ describe('CreateUserComponent', () => {
       reason: 'Approved access',
       approvalReference: 'REQ-42'
     });
-    component.submit();
+    fixture.nativeElement.querySelector('form').dispatchEvent(new Event('submit', {
+      bubbles: true,
+      cancelable: true
+    }));
     await fixture.whenStable();
     fixture.detectChanges();
 
@@ -175,12 +194,15 @@ describe('CreateUserComponent', () => {
     expect(fixture.nativeElement.querySelector('form')).toBeNull();
     expect(fixture.nativeElement.textContent).toContain('Try again');
 
-    component.retry();
+    (fixture.nativeElement.querySelector('button') as HTMLButtonElement).click();
     fixture.detectChanges();
 
     expect(component.failed).toBe(false);
 
-    component.submit();
+    fixture.nativeElement.querySelector('form').dispatchEvent(new Event('submit', {
+      bubbles: true,
+      cancelable: true
+    }));
     await fixture.whenStable();
     fixture.detectChanges();
 

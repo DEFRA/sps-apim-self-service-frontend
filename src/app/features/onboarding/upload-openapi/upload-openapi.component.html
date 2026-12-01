@@ -1,0 +1,92 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <a class="govuk-back-link" routerLink="/dashboard">Back to dashboard</a>
+
+    @if (loading) {
+      <p class="govuk-body" role="status">Loading your draft</p>
+    } @else if (loadFailed || !request) {
+      <h1 class="govuk-heading-xl">We could not load this draft</h1>
+      <div class="govuk-error-summary" role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <p class="govuk-body">{{ loadErrorMessage }}</p>
+        </div>
+      </div>
+      <div class="govuk-button-group">
+        <button class="govuk-button" type="button" (click)="retryLoad()">
+          Try again
+        </button>
+        <a class="govuk-link" routerLink="/onboarding/requests">View your requests</a>
+      </div>
+    } @else {
+      <p class="govuk-caption-l">New API onboarding request: {{ request.apiDisplayName }}</p>
+      <h1 class="govuk-heading-xl">Upload your OpenAPI specification</h1>
+      <p class="govuk-body-l">
+        Upload the OpenAPI document that describes your API operations, schemas and security requirements.
+      </p>
+
+      <h2 class="govuk-heading-l">File requirements</h2>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>the file must be JSON, YAML or YML</li>
+        <li>the maximum file size is 5 MB</li>
+        <li>the document must contain an OpenAPI or Swagger version</li>
+        <li>the document must include an API title, version and at least one path</li>
+      </ul>
+
+      @if (request.openApiFileName) {
+        <div class="govuk-inset-text">
+          The validated file <strong>{{ request.openApiFileName }}</strong> is already saved
+          with this draft. You can choose another file below to replace it.
+        </div>
+      }
+
+      @if (validationError) {
+        <div class="govuk-error-summary" role="alert" aria-labelledby="upload-error-title">
+          <h2 class="govuk-error-summary__title" id="upload-error-title">There is a problem</h2>
+          <div class="govuk-error-summary__body">
+            <p class="govuk-body">{{ validationError }}</p>
+          </div>
+        </div>
+      }
+
+      <div class="govuk-form-group"
+        [class.govuk-form-group--error]="validationError && !selectedFile">
+        <label class="govuk-label govuk-label--m" for="openapi-file">OpenAPI specification</label>
+        <div class="govuk-hint" id="openapi-file-hint">
+          Select a JSON, YAML or YML file. The maximum file size is 5 MB.
+        </div>
+        <input
+          class="govuk-file-upload"
+          id="openapi-file"
+          name="openapi-file"
+          type="file"
+          accept=".json,.yaml,.yml,application/json,application/yaml,text/yaml,text/x-yaml"
+          aria-describedby="openapi-file-hint"
+          (change)="selectFile($event)">
+      </div>
+
+      @if (selectedFile) {
+        <p class="govuk-body" aria-live="polite">
+          Selected file: <strong>{{ selectedFile.name }}</strong>
+          ({{ (selectedFile.size / 1024) | number:'1.0-0' }} KB)
+        </p>
+      }
+
+      @if (!validation && (selectedFile || !request.openApiFileName)) {
+        <button class="govuk-button" type="button" (click)="uploadAndValidate()" [disabled]="uploading">
+          {{ uploading ? 'Uploading and validating' : 'Upload and validate' }}
+        </button>
+      }
+
+      @if (validation || request.openApiFileName) {
+        <button class="govuk-button" type="button" (click)="goToCheckAnswers()">
+          Continue to check your answers
+        </button>
+      }
+
+      <p class="govuk-body">
+        <a class="govuk-link" routerLink="/dashboard">Save and continue later</a>
+      </p>
+    }
+  </div>
+</div>

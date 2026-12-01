@@ -1,0 +1,210 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <a class="govuk-back-link" routerLink="/dashboard">Back to dashboard</a>
+
+    <p class="govuk-caption-l">{{ requestId ? 'Continue API onboarding request' : 'New API onboarding request' }}</p>
+    <h1 class="govuk-heading-xl">{{ requestId ? 'Review and update the API configuration' : 'Enter the API configuration' }}</h1>
+    <p class="govuk-body-l">
+      Provide the information needed to configure your API in Azure API Management.
+    </p>
+    <p class="govuk-body">
+      All fields are required. You can save your progress as a draft and return to it later.
+    </p>
+
+    @if (loadingDraft) {
+      <p class="govuk-body" role="status">Loading your saved API configuration…</p>
+    } @else if (draftLoadFailed) {
+      <div class="govuk-error-summary" role="alert">
+        <h2 class="govuk-error-summary__title">We could not load this draft</h2>
+        <div class="govuk-error-summary__body">
+          <p class="govuk-body">Try again from your onboarding requests.</p>
+          <a class="govuk-link" routerLink="/onboarding/requests">View your requests</a>
+        </div>
+      </div>
+    } @else {
+    @if (validationFailed) {
+      <div class="govuk-error-summary" role="alert" aria-labelledby="error-summary-title" tabindex="-1">
+        <h2 class="govuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            @for (error of invalidFields; track error.id) {
+              <li><a [href]="'#' + error.id">{{ error.message }}</a></li>
+            }
+          </ul>
+        </div>
+      </div>
+    }
+
+    @if (requestFailed) {
+      <div class="govuk-error-summary" role="alert">
+        <h2 class="govuk-error-summary__title">We could not save your request</h2>
+        <div class="govuk-error-summary__body">
+          <p class="govuk-body">
+            {{ requestErrorMessage }}
+          </p>
+        </div>
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="saveAndContinue()" novalidate>
+      <h2 class="govuk-heading-l">API details</h2>
+
+      <div class="govuk-form-group" [class.govuk-form-group--error]="fieldError('apiName', 'the API name')">
+        <label class="govuk-label govuk-label--m" for="apiName">API name</label>
+        <div class="govuk-hint" id="apiName-hint">
+          Select a project you have access to. Its project name will be used as the API name.
+        </div>
+        @if (fieldError('apiName', 'the API name'); as error) {
+          <p class="govuk-error-message" id="apiName-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>
+        }
+        <select class="govuk-select govuk-!-width-two-thirds" id="apiName" name="apiName"
+          formControlName="apiName" (change)="selectProject($event)"
+          [attr.aria-describedby]="fieldError('apiName', 'the API name') ? 'apiName-hint apiName-error' : 'apiName-hint'">
+          <option value="">Select a project</option>
+          @for (project of projects; track project.id) {
+            <option [value]="project.name">{{ project.name }}</option>
+          }
+        </select>
+        @if (projects.length === 0) {
+          <p class="govuk-hint">You do not currently have access to any projects. Contact your administrator if you need access.</p>
+        }
+      </div>
+
+      <div class="govuk-form-group" [class.govuk-form-group--error]="fieldError('apiDisplayName', 'the API display name')">
+        <label class="govuk-label govuk-label--m" for="apiDisplayName">API display name</label>
+        <div class="govuk-hint" id="apiDisplayName-hint">Enter the name users will see in API Management.</div>
+        @if (fieldError('apiDisplayName', 'the API display name'); as error) {
+          <p class="govuk-error-message" id="apiDisplayName-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>
+        }
+        <input class="govuk-input govuk-!-width-two-thirds" id="apiDisplayName" name="apiDisplayName"
+          formControlName="apiDisplayName" maxlength="200" autocomplete="off"
+          [attr.aria-describedby]="fieldError('apiDisplayName', 'the API display name') ? 'apiDisplayName-hint apiDisplayName-error' : 'apiDisplayName-hint'">
+      </div>
+
+      <div class="govuk-form-group" [class.govuk-form-group--error]="fieldError('apiVersion', 'the API version')">
+        <label class="govuk-label govuk-label--m" for="apiVersion">API version</label>
+        <div class="govuk-hint" id="apiVersion-hint">For example, v1.0.</div>
+        @if (fieldError('apiVersion', 'the API version'); as error) {
+          <p class="govuk-error-message" id="apiVersion-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>
+        }
+        <input class="govuk-input govuk-input--width-10" id="apiVersion" name="apiVersion"
+          formControlName="apiVersion" maxlength="50" autocomplete="off"
+          [attr.aria-describedby]="fieldError('apiVersion', 'the API version') ? 'apiVersion-hint apiVersion-error' : 'apiVersion-hint'">
+      </div>
+
+      <div class="govuk-form-group" [class.govuk-form-group--error]="fieldError('baseBackendUrl', 'the base backend URL')">
+        <label class="govuk-label govuk-label--m" for="baseBackendUrl">Base backend URL</label>
+        <div class="govuk-hint" id="baseBackendUrl-hint">Enter the common HTTPS address for the backend API.</div>
+        @if (fieldError('baseBackendUrl', 'the base backend URL'); as error) {
+          <p class="govuk-error-message" id="baseBackendUrl-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>
+        }
+        <input class="govuk-input" id="baseBackendUrl" name="baseBackendUrl" type="url"
+          formControlName="baseBackendUrl" maxlength="2048" spellcheck="false" autocomplete="url"
+          [attr.aria-describedby]="fieldError('baseBackendUrl', 'the base backend URL') ? 'baseBackendUrl-hint baseBackendUrl-error' : 'baseBackendUrl-hint'">
+      </div>
+
+      <h2 class="govuk-heading-l">Authentication configuration</h2>
+
+      <div class="govuk-form-group" [class.govuk-form-group--error]="fieldError('backendScopeIdKeyName', 'the backend scope ID key name')">
+        <label class="govuk-label govuk-label--m" for="backendScopeIdKeyName">Backend scope ID key name</label>
+        <div class="govuk-hint" id="backendScopeIdKeyName-hint">Enter the APIM named value key containing the backend scope ID.</div>
+        @if (fieldError('backendScopeIdKeyName', 'the backend scope ID key name'); as error) {
+          <p class="govuk-error-message" id="backendScopeIdKeyName-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>
+        }
+        <input class="govuk-input govuk-!-width-two-thirds" id="backendScopeIdKeyName"
+          name="backendScopeIdKeyName" formControlName="backendScopeIdKeyName" maxlength="200" autocomplete="off"
+          [attr.aria-describedby]="fieldError('backendScopeIdKeyName', 'the backend scope ID key name') ? 'backendScopeIdKeyName-hint backendScopeIdKeyName-error' : 'backendScopeIdKeyName-hint'">
+      </div>
+
+      <div class="govuk-form-group" [class.govuk-form-group--error]="fieldError('frontendClientIdKeyName', 'the frontend client ID key name')">
+        <label class="govuk-label govuk-label--m" for="frontendClientIdKeyName">Frontend client ID key name</label>
+        <div class="govuk-hint" id="frontendClientIdKeyName-hint">Enter the APIM named value key containing the frontend client ID.</div>
+        @if (fieldError('frontendClientIdKeyName', 'the frontend client ID key name'); as error) {
+          <p class="govuk-error-message" id="frontendClientIdKeyName-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>
+        }
+        <input class="govuk-input govuk-!-width-two-thirds" id="frontendClientIdKeyName"
+          name="frontendClientIdKeyName" formControlName="frontendClientIdKeyName" maxlength="200" autocomplete="off"
+          [attr.aria-describedby]="fieldError('frontendClientIdKeyName', 'the frontend client ID key name') ? 'frontendClientIdKeyName-hint frontendClientIdKeyName-error' : 'frontendClientIdKeyName-hint'">
+      </div>
+
+      <div class="govuk-form-group" [class.govuk-form-group--error]="fieldError('tenantId', 'the tenant ID')">
+        <label class="govuk-label govuk-label--m" for="tenantId">Tenant ID</label>
+        <div class="govuk-hint" id="tenantId-hint">Enter the tenant ID reference used by the deployment pipeline.</div>
+        @if (fieldError('tenantId', 'the tenant ID'); as error) {
+          <p class="govuk-error-message" id="tenantId-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>
+        }
+        <input class="govuk-input govuk-!-width-two-thirds" id="tenantId" name="tenantId"
+          formControlName="tenantId" maxlength="100" autocomplete="off"
+          [attr.aria-describedby]="fieldError('tenantId', 'the tenant ID') ? 'tenantId-hint tenantId-error' : 'tenantId-hint'">
+      </div>
+
+      <h2 class="govuk-heading-l">Rate limiting</h2>
+
+      <div class="govuk-form-group" [class.govuk-form-group--error]="fieldError('rateLimitCalls', 'the number of calls allowed')">
+        <label class="govuk-label govuk-label--m" for="rateLimitCalls">Number of calls allowed</label>
+        <div class="govuk-hint" id="rateLimitCalls-hint">Maximum API calls allowed during the rate-limit period.</div>
+        @if (fieldError('rateLimitCalls', 'the number of calls allowed'); as error) {
+          <p class="govuk-error-message" id="rateLimitCalls-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>
+        }
+        <input class="govuk-input govuk-input--width-5" id="rateLimitCalls" name="rateLimitCalls"
+          type="number" min="1" step="1" inputmode="numeric" formControlName="rateLimitCalls"
+          [attr.aria-describedby]="fieldError('rateLimitCalls', 'the number of calls allowed') ? 'rateLimitCalls-hint rateLimitCalls-error' : 'rateLimitCalls-hint'">
+      </div>
+
+      <div class="govuk-form-group" [class.govuk-form-group--error]="fieldError('rateLimitPeriodSeconds', 'the rate-limit period')">
+        <label class="govuk-label govuk-label--m" for="rateLimitPeriodSeconds">Rate-limit period in seconds</label>
+        <div class="govuk-hint" id="rateLimitPeriodSeconds-hint">For example, 60 seconds.</div>
+        @if (fieldError('rateLimitPeriodSeconds', 'the rate-limit period'); as error) {
+          <p class="govuk-error-message" id="rateLimitPeriodSeconds-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>
+        }
+        <input class="govuk-input govuk-input--width-5" id="rateLimitPeriodSeconds"
+          name="rateLimitPeriodSeconds" type="number" min="1" step="1" inputmode="numeric"
+          formControlName="rateLimitPeriodSeconds"
+          [attr.aria-describedby]="fieldError('rateLimitPeriodSeconds', 'the rate-limit period') ? 'rateLimitPeriodSeconds-hint rateLimitPeriodSeconds-error' : 'rateLimitPeriodSeconds-hint'">
+      </div>
+
+      <h2 class="govuk-heading-l">Environment backend URLs</h2>
+
+      <div class="govuk-form-group" [class.govuk-form-group--error]="fieldError('developmentBackendUrl', 'the development backend URL')">
+        <label class="govuk-label govuk-label--m" for="developmentBackendUrl">Development backend URL</label>
+        @if (fieldError('developmentBackendUrl', 'the development backend URL'); as error) {
+          <p class="govuk-error-message" id="developmentBackendUrl-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>
+        }
+        <input class="govuk-input" id="developmentBackendUrl" name="developmentBackendUrl" type="url"
+          formControlName="developmentBackendUrl" maxlength="2048" spellcheck="false"
+          [attr.aria-describedby]="fieldError('developmentBackendUrl', 'the development backend URL') ? 'developmentBackendUrl-error' : null">
+      </div>
+
+      <div class="govuk-form-group" [class.govuk-form-group--error]="fieldError('testBackendUrl', 'the test backend URL')">
+        <label class="govuk-label govuk-label--m" for="testBackendUrl">Test backend URL</label>
+        @if (fieldError('testBackendUrl', 'the test backend URL'); as error) {
+          <p class="govuk-error-message" id="testBackendUrl-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>
+        }
+        <input class="govuk-input" id="testBackendUrl" name="testBackendUrl" type="url"
+          formControlName="testBackendUrl" maxlength="2048" spellcheck="false"
+          [attr.aria-describedby]="fieldError('testBackendUrl', 'the test backend URL') ? 'testBackendUrl-error' : null">
+      </div>
+
+      <div class="govuk-form-group" [class.govuk-form-group--error]="fieldError('preProductionBackendUrl', 'the pre-production backend URL')">
+        <label class="govuk-label govuk-label--m" for="preProductionBackendUrl">Pre-production backend URL</label>
+        @if (fieldError('preProductionBackendUrl', 'the pre-production backend URL'); as error) {
+          <p class="govuk-error-message" id="preProductionBackendUrl-error"><span class="govuk-visually-hidden">Error:</span> {{ error }}</p>
+        }
+        <input class="govuk-input" id="preProductionBackendUrl" name="preProductionBackendUrl" type="url"
+          formControlName="preProductionBackendUrl" maxlength="2048" spellcheck="false"
+          [attr.aria-describedby]="fieldError('preProductionBackendUrl', 'the pre-production backend URL') ? 'preProductionBackendUrl-error' : null">
+      </div>
+
+      <div class="govuk-button-group">
+        <button class="govuk-button" type="submit" [disabled]="saving || loadingDraft">
+          {{ saving ? 'Saving' : 'Save and continue to OpenAPI upload' }}
+        </button>
+        <button class="govuk-button govuk-button--secondary" type="button"
+          (click)="saveAndReturnLater()" [disabled]="saving || loadingDraft">
+          Save as draft and return to dashboard
+        </button>
+      </div>
+    </form>
+    }
+  </div>
+</div>

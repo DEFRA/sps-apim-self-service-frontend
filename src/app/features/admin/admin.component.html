@@ -30,11 +30,18 @@
             deployment status.
           </p>
           <p class="govuk-body app-admin-card__status">
-            @if (summary?.activeOnboardingRequestsCount !== null && summary?.activeOnboardingRequestsCount !== undefined) {
+            @if (summary) {
               <strong>{{ summary.activeOnboardingRequestsCount }}</strong> active requests
+            } @else if (loading) {
+              Loading count
             } @else {
-              Onboarding request tracking is not connected
+              Count unavailable
             }
+          </p>
+          <p class="govuk-body">
+            <a class="govuk-link govuk-link--no-visited-state" routerLink="/admin/onboarding-requests">
+              View onboarding requests
+            </a>
           </p>
         </section>
       </div>
@@ -80,6 +87,20 @@
             } @else {
               Count unavailable
             }
+          </p>
+        </section>
+      </div>
+
+      <div class="govuk-grid-column-one-third">
+        <section class="app-admin-card" aria-labelledby="projects-card-heading">
+          <h3 class="govuk-heading-m" id="projects-card-heading">Projects</h3>
+          <p class="govuk-body">
+            View projects and add new ones for portal users and API onboarding requests.
+          </p>
+          <p class="govuk-body">
+            <a class="govuk-link govuk-link--no-visited-state" routerLink="/admin/projects">
+              View projects
+            </a>
           </p>
         </section>
       </div>

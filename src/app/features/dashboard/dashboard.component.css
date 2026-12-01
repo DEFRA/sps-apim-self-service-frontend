@@ -1,32 +1,29 @@
-.dashboard__header {
-  margin-bottom: 30px;
-}
-
-.dashboard__header .govuk-caption-xl {
-  margin-bottom: 5px;
-}
-
 .dashboard__header .govuk-heading-xl {
-  margin-bottom: 15px;
+  margin-bottom: 20px;
 }
 
-.dashboard__header .govuk-body-l {
+.dashboard__section > .govuk-button {
   margin-bottom: 0;
 }
 
-.dashboard__section-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 15px;
+.dashboard__action-panel {
+  padding: 20px;
+  border-left: 4px solid #1d70b8;
+  background-color: #f3f2f1;
 }
 
-.dashboard__section-heading .govuk-heading-l {
+.dashboard__action-panel .govuk-heading-m {
   margin-bottom: 15px;
 }
 
-.dashboard__section-heading .govuk-tag {
+.dashboard__action-panel .govuk-body {
   margin-bottom: 15px;
+}
+
+.dashboard__action-panel > .govuk-link {
+  display: inline-block;
+  padding-bottom: 5px;
+  border-bottom: 1px solid currentColor;
 }
 
 .dashboard__quick-links {
@@ -46,11 +43,7 @@
 }
 
 @media (max-width: 40.0525em) {
-  .dashboard__header {
-    margin-bottom: 25px;
-  }
-
   .dashboard__quick-links {
-    margin-top: 30px;
+    margin-top: 20px;
   }
 }

@@ -1,9 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
-import { of } from 'rxjs';
+import { NavigationEnd, provideRouter, Router } from '@angular/router';
+import { of, Subject } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppComponent } from './app.component';
 import { AuthService } from './core/auth/auth.service';
+import { OnboardingService } from './core/onboarding/onboarding.service';
 import { ForgotPasswordConfirmationComponent } from './features/account/forgot-password/forgot-password-confirmation.component';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { ForbiddenComponent } from './features/forbidden/forbidden.component';
@@ -128,11 +129,65 @@ describe('AppComponent', () => {
   });
 
   it('signs out and navigates to the login page', () => {
+    currentSession = { displayName: 'Portal User' };
     fixture.detectChanges();
-    fixture.componentInstance.signOut();
+    fixture.nativeElement.querySelector('.app-service-account__sign-out').click();
 
     expect(auth.signOut).toHaveBeenCalledOnce();
     expect(router.navigate).toHaveBeenCalledWith(['/login']);
+  });
+
+  it('keeps the admin menu open for focus inside and closes it after focus leaves', () => {
+    currentSession = { displayName: 'Portal Admin' };
+    administrator = true;
+    fixture.detectChanges();
+
+    const menu = fixture.nativeElement.querySelector(
+      '.app-admin-menu details'
+    ) as HTMLDetailsElement;
+    menu.open = true;
+
+    menu.dispatchEvent(new FocusEvent('focusout', {
+      bubbles: true,
+      relatedTarget: menu.querySelector('a')
+    }));
+    expect(menu.open).toBe(true);
+
+    menu.dispatchEvent(new FocusEvent('focusout', {
+      bubbles: true,
+      relatedTarget: document.body
+    }));
+    expect(menu.open).toBe(false);
+
+    menu.open = true;
+    menu.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    expect(menu.open).toBe(false);
+  });
+
+  it('closes the admin menu after navigation and tolerates missing menu elements', () => {
+    fixture.componentInstance.onAdminMenuFocusOut({
+      relatedTarget: null
+    } as unknown as FocusEvent);
+
+    currentSession = { displayName: 'Portal Admin' };
+    administrator = true;
+    fixture.detectChanges();
+    const menu = fixture.nativeElement.querySelector(
+      '.app-admin-menu details'
+    ) as HTMLDetailsElement;
+    menu.open = true;
+    menu.dispatchEvent(new KeyboardEvent('keydown', {
+      key: 'Escape',
+      bubbles: true
+    }));
+    expect(menu.open).toBe(false);
+
+    menu.open = true;
+    (router.events as unknown as Subject<NavigationEnd>).next(
+      new NavigationEnd(1, '/admin/users', '/admin/projects')
+    );
+
+    expect(menu.open).toBe(false);
   });
 });
 
@@ -142,6 +197,10 @@ describe('DashboardComponent', () => {
       imports: [DashboardComponent],
       providers: [
         provideRouter([]),
+        {
+          provide: OnboardingService,
+          useValue: { getRequests: () => of([]) }
+        },
         {
           provide: AuthService,
           useValue: {
@@ -161,7 +220,7 @@ describe('DashboardComponent', () => {
     const fixture = TestBed.createComponent(DashboardComponent);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent).toContain('Welcome, Portal Admin');
+    expect(fixture.nativeElement.textContent).toContain('API Management Self-Service Portal');
     expect(fixture.nativeElement.textContent).toContain('Project One');
     expect(fixture.nativeElement.textContent).toContain('Manage portal administration');
   });
@@ -171,6 +230,10 @@ describe('DashboardComponent', () => {
       imports: [DashboardComponent],
       providers: [
         provideRouter([]),
+        {
+          provide: OnboardingService,
+          useValue: { getRequests: () => of([]) }
+        },
         {
           provide: AuthService,
           useValue: {

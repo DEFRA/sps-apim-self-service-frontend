@@ -35,7 +35,7 @@ describe('LandingComponent', () => {
 
     expect(text).toContain('API Management');
     expect(text).toContain('API Management Self-Service Portal');
-    expect(text).toContain('Choose what you need to do');
+    expect(text).toContain('What would you like to do?');
     expect(text).toContain('Onboard an API');
     expect(text).toContain('Manage onboarding requests');
     expect(text).toContain('Start API onboarding');

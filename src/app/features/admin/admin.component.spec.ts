@@ -45,6 +45,7 @@ describe('AdminComponent', () => {
     expect(text).toContain('Onboarding requests');
     expect(text).toContain('Access requests');
     expect(text).toContain('Users and access');
+    expect(text).toContain('Projects');
     expect(text).toContain('Admin responsibilities');
     expect(text).toContain('maintain an auditable history of changes');
   });
@@ -57,19 +58,26 @@ describe('AdminComponent', () => {
     expect(usersLink.textContent).toContain('Users and access');
   });
 
-  it('shows live user and access request counts without a fabricated onboarding count', () => {
+  it('routes project administration to the projects page', () => {
+    const link: HTMLAnchorElement =
+      fixture.nativeElement.querySelector('a[href="/admin/projects"]');
+
+    expect(link).not.toBeNull();
+    expect(link.textContent).toContain('View projects');
+  });
+
+  it('shows live user, access request and onboarding request counts', () => {
     summaryResponse.next({
       portalUserCount: 8,
       accessRequestsAwaitingReviewCount: 3,
-      activeOnboardingRequestsCount: null
+      activeOnboardingRequestsCount: 4
     });
     const text = fixture.nativeElement.textContent;
 
     expect(text).toContain('3');
     expect(text).toContain('8');
+    expect(text).toContain('4 active requests');
     expect(text).not.toContain('Loading count');
-    expect(text).toContain('Onboarding request tracking is not connected');
-    expect(text).not.toContain('4 active requests');
   });
 
   it('routes to the access request review list', () => {
@@ -78,5 +86,13 @@ describe('AdminComponent', () => {
 
     expect(link).not.toBeNull();
     expect(link.textContent).toContain('View access requests');
+  });
+
+  it('routes to the onboarding request list', () => {
+    const link: HTMLAnchorElement =
+      fixture.nativeElement.querySelector('a[href="/admin/onboarding-requests"]');
+
+    expect(link).not.toBeNull();
+    expect(link.textContent).toContain('View onboarding requests');
   });
 });

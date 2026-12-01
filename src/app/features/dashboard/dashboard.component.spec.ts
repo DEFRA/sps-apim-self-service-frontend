@@ -38,20 +38,24 @@ describe('DashboardComponent', () => {
     fixture.detectChanges();
   });
 
-  it('shows a user-focused dashboard and clearly marks upcoming features', () => {
+  it('shows the signed-in workspace and links to start onboarding', () => {
     const text = fixture.nativeElement.textContent;
 
-    expect(text).toContain('Welcome, Portal User.');
-    expect(text).toContain('Your dashboard');
+    expect(text).toContain('API Management Self-Service Portal');
+    expect(text).toContain('Use this service to onboard and manage APIs');
+    expect(text).toContain('Before you start');
+    expect(text).toContain('OpenAPI specification requirements');
+    expect(text).toContain('Request status tracking is still in development');
     expect(text).toContain('You have access to 0 projects.');
-    expect(text).toContain('Onboard an API');
     expect(text).toContain('Your API onboarding requests');
-    expect(text).toContain('Coming soon');
-    expect(text).toContain('When request tracking is available');
-    expect(text).toContain('This feature is in development and is not available yet.');
+    expect(text).toContain('Returning to an existing request?');
     expect(
       fixture.nativeElement.querySelector('.govuk-button--start')
-    ).toBeNull();
+        ?.getAttribute('href')
+    ).toBe('/onboarding/new');
+    expect(
+      fixture.nativeElement.querySelector('.dashboard__action-panel a[href="/onboarding/requests"]')
+    ).not.toBeNull();
   });
 
   it('shows assigned projects and an empty state when there are none', () => {

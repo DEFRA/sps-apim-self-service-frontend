@@ -108,6 +108,41 @@ export const routes: Routes = [
             )
     },
     {
+        path: 'admin/projects/new',
+        title: 'Create a project',
+
+        canActivate: [
+            authGuard,
+            adminGuard
+        ],
+
+        loadComponent: () =>
+            import(
+                './features/admin/projects/create-project.component'
+            ).then(
+                module =>
+                    module.CreateProjectComponent
+            )
+    },
+    {
+        path: 'admin/projects',
+        pathMatch: 'full',
+        title: 'Projects',
+
+        canActivate: [
+            authGuard,
+            adminGuard
+        ],
+
+        loadComponent: () =>
+            import(
+                './features/admin/projects/projects.component'
+            ).then(
+                module =>
+                    module.ProjectsComponent
+            )
+    },
+    {
         path: 'admin/users/:userId/access',
         title: 'Manage access',
 
@@ -158,6 +193,108 @@ export const routes: Routes = [
             )
     },
 
+    {
+        path: 'onboarding/new',
+        title: 'Enter the API configuration',
+
+        canActivate: [
+            authGuard
+        ],
+
+        loadComponent: () =>
+            import(
+                './features/onboarding/start-request/start-request.component'
+            ).then(
+                module =>
+                    module.StartRequestComponent
+            )
+    },
+
+    {
+        path: 'onboarding/:requestId/edit',
+        title: 'Edit API onboarding request',
+
+        canActivate: [
+            authGuard
+        ],
+
+        loadComponent: () =>
+            import(
+                './features/onboarding/start-request/start-request.component'
+            ).then(
+                module =>
+                    module.StartRequestComponent
+            )
+    },
+
+    {
+        path: 'onboarding/requests',
+        title: 'Your API onboarding requests',
+
+        canActivate: [
+            authGuard
+        ],
+
+        loadComponent: () =>
+            import(
+                './features/onboarding/requests/requests.component'
+            ).then(
+                module =>
+                    module.RequestsComponent
+            )
+    },
+
+    {
+        path: 'onboarding/:requestId/openapi',
+        title: 'Upload your OpenAPI specification',
+
+        canActivate: [
+            authGuard
+        ],
+
+        loadComponent: () =>
+            import(
+                './features/onboarding/upload-openapi/upload-openapi.component'
+            ).then(
+                module =>
+                    module.UploadOpenApiComponent
+            )
+    },
+
+    {
+        path: 'onboarding/:requestId/check-answers',
+        title: 'Check your answers before submitting',
+
+        canActivate: [
+            authGuard
+        ],
+
+        loadComponent: () =>
+            import(
+                './features/onboarding/check-answers/check-answers.component'
+            ).then(
+                module =>
+                    module.CheckAnswersComponent
+            )
+    },
+
+    {
+        path: 'onboarding/:requestId/submitted',
+        title: 'API onboarding request submitted',
+
+        canActivate: [
+            authGuard
+        ],
+
+        loadComponent: () =>
+            import(
+                './features/onboarding/submitted/submitted.component'
+            ).then(
+                module =>
+                    module.SubmittedComponent
+            )
+    },
+
     // ---------------------------------------------------------
     // Administrator routes
     // ---------------------------------------------------------
@@ -195,6 +332,24 @@ export const routes: Routes = [
             ).then(
                 module =>
                     module.AccessRequestsComponent
+            )
+    },
+
+    {
+        path: 'admin/onboarding-requests',
+        title: 'API onboarding requests',
+
+        canActivate: [
+            authGuard,
+            adminGuard
+        ],
+
+        loadComponent: () =>
+            import(
+                './features/admin/onboarding-requests/onboarding-requests.component'
+            ).then(
+                module =>
+                    module.AdminOnboardingRequestsComponent
             )
     },
 
