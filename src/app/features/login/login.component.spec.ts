@@ -45,7 +45,7 @@ describe('LoginComponent', () => {
   it('shows success notices indicated by the query parameters', () => {
     expect(component.accountActivated).toBe(true);
     expect(component.passwordReset).toBe(true);
-    expect(fixture.nativeElement.textContent).toContain('Your account has been activated');
+    expect(fixture.nativeElement.textContent).toContain('Your account has been activated - Prathap');
     expect(fixture.nativeElement.textContent).toContain('Your password has been reset');
   });
 
