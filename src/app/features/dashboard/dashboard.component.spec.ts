@@ -41,7 +41,7 @@ describe('DashboardComponent', () => {
   it('shows the signed-in workspace and links to start onboarding', () => {
     const text = fixture.nativeElement.textContent;
 
-    expect(text).toContain('API Management Self-Service Portal');
+    expect(text).toContain('API Management Service');
     expect(text).toContain('Use this service to onboard and manage APIs');
     expect(text).toContain('Before you start');
     expect(text).toContain('OpenAPI specification requirements');

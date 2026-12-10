@@ -34,7 +34,7 @@ describe('LandingComponent', () => {
     const text = fixture.nativeElement.textContent;
 
     expect(text).toContain('API Management');
-    expect(text).toContain('API Management Self-Service Portal');
+    expect(text).toContain('API Management Service');
     expect(text).toContain('What would you like to do?');
     expect(text).toContain('Onboard an API');
     expect(text).toContain('Manage onboarding requests');

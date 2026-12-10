@@ -220,7 +220,7 @@ describe('DashboardComponent', () => {
     const fixture = TestBed.createComponent(DashboardComponent);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent).toContain('API Management Self-Service Portal');
+    expect(fixture.nativeElement.textContent).toContain('API Management Service');
     expect(fixture.nativeElement.textContent).toContain('Project One');
     expect(fixture.nativeElement.textContent).toContain('Manage portal administration');
   });
