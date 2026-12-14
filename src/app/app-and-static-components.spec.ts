@@ -61,6 +61,15 @@ describe('AppComponent', () => {
     ).toBe('/');
 
     expect(
+      fixture.nativeElement.querySelector('.govuk-phase-banner')
+    ).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('.govuk-phase-banner__content__tag')?.textContent.trim()
+    ).toBe('Alpha');
+    expect(
+      fixture.nativeElement.querySelector('.govuk-phase-banner__text a[href="mailto:giointegrationcapabilitycentre@defra.gov.uk"]')
+    ).not.toBeNull();
+    expect(
       fixture.nativeElement.querySelector('.govuk-footer__link[href="mailto:giointegrationcapabilitycentre@defra.gov.uk"]')
     ).not.toBeNull();
     expect(fixture.nativeElement.textContent).toContain(
